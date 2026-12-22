@@ -5,7 +5,7 @@ Project instructions for Claude Code when working on **CalNotas**.
 ## Project overview
 
 - CalNotas is a native Android grade calculator app, migrated from Flutter to Kotlin + Jetpack Compose (see `CHANGELOG.md` v2.0.0).
-- Package: `com.donyaep.calnotas`. Min SDK 26, target SDK 36, compile SDK 37.1 (required by the Compose alpha BOM).
+- Package: `com.donyaep.calnotas`. Min SDK 26, target SDK 36, compile SDK 37.1 (required by Compose UI 1.13).
 - Versioning lives in `app/build.gradle.kts` (`versionCode`, `versionName`).
 - Full feature list and tech stack: `README.md`.
 
@@ -19,7 +19,7 @@ Project instructions for Claude Code when working on **CalNotas**.
 ## UI work — Material 3 Expressive (mandatory)
 
 - **IMPORTANT:** for any UI work — new screens, new components, redesigns, or visual tweaks — you MUST follow the global `android-m3-expressive` skill before writing Compose code. The project no longer bundles its own copy.
-- Material 3 comes from the Compose alpha BOM (`composeBomAlpha` in `gradle/libs.versions.toml`). When that version moves, follow the skill's migration reference and propose the API changes before applying them.
+- Material 3 comes from the stable Compose BOM (`composeBom` in `gradle/libs.versions.toml`, material3 1.5.0). When that version moves, follow the skill's migration reference and propose the API changes before applying them.
 - Use `MaterialExpressiveTheme` with `expressiveLightColorScheme()` for light and `darkColorScheme()` for dark (or the dynamic schemes on Android 12+), never plain `MaterialTheme`. `expressiveDarkColorScheme()` does not exist.
 - Prefer existing M3 Expressive component families (`FloatingToolbar`, `ButtonGroup`, `LoadingIndicator`, `SegmentedListItem`, etc.) over custom-built equivalents.
 - Add an `@OptIn` only when the compiler asks for it, and remove it when the API graduates.

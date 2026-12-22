@@ -96,7 +96,7 @@ private fun dayPartAt(hour: Int): DayPart = when (hour) {
     else -> DayPart.Evening
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun HomeScreen(
     onNavigateToDefault: () -> Unit,
