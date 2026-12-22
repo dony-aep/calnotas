@@ -9,6 +9,11 @@ y este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/spec/v2
 
 ## [Sin publicar]
 
+## [2.2.1] - 2026-12-22
+
+### Cambiado
+- La interfaz usa la versión estable de Material 3 Expressive (1.5.0) en lugar de una versión preliminar. Las funciones y las calculadoras guardadas siguen igual.
+
 ## [2.2.0] - 2026-10-04
 
 ### Añadido
