@@ -1,4 +1,4 @@
-# CalNotas - Android Native (Kotlin)
+# CalNotas
 
 **English** | [Español](README.es.md)
 
@@ -11,94 +11,54 @@
   <img src="https://img.shields.io/github/downloads/dony-aep/calnotas/total?style=flat-square&color=brightgreen" alt="Downloads"/>
 </p>
 
-CalNotas is a modern grade calculator app for Android, migrated from Flutter to native Kotlin using Jetpack Compose and Material 3 Expressive.
+CalNotas is an Android app for students. It works out the final grade of a course and the minimum grade you still need to pass.
 
-## Features
-
-### Default Grade Calculator
-- Preconfigured calculator for standard grading systems
-- Calculation across 3 periods
-- Formative and cognitive components
-- Real-time updates while typing
-- Grade prediction panel: minimum grade needed to pass, plus per-field and safety-grade hints
-
-### Custom Grade Calculator
-- Add and remove custom evaluation fields
-- Define names, percentages, and grades
-- Validation for 100% total percentage
-- Configurable minimum passing grade
-
-### UI and Experience
-- Material 3 Expressive design system
-- Light, Dark, and System appearance modes
-- Dynamic app language (Spanish / English)
-- Floating toolbar and updated visual style
-
-### Extra
-- Built-in update checker via GitHub Releases API
-- Help, About and Licenses sections
-- Persistent settings and calculator data
+**[Download the latest version](https://github.com/dony-aep/calnotas/releases/latest)** · [Changelog](CHANGELOG.md)
 
 ## Screenshots
 
-<p align="center">
-  <img src="docs/screenshots/home-screen.png" width="250" alt="Home Screen"/>
-  <img src="docs/screenshots/default-calculator-screen.png" width="250" alt="Default Calculator Screen"/>
-  <img src="docs/screenshots/custom-calculator-screen.png" width="250" alt="Custom Calculator Screen"/>
-</p>
+| Home | Standard calculator | Custom calculator |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/home-screen.png" width="250" alt="Home"/> | <img src="docs/screenshots/default-calculator-screen.png" width="250" alt="Standard calculator"/> | <img src="docs/screenshots/custom-calculator-screen.png" width="250" alt="Custom calculator"/> |
 
-| Home | Default Calculator | Custom Calculator |
-|:----:|:------------------:|:-----------------:|
-| Main menu and quick access | Your grade, what you still need and the 0–5 scale | Your own fields and how the percentages are split |
+| Help | Settings | Check for updates |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/help-screen.png" width="250" alt="Help"/> | <img src="docs/screenshots/settings-screen.png" width="250" alt="Settings"/> | <img src="docs/screenshots/update-screen.png" width="250" alt="Check for updates"/> |
 
-<p align="center">
-  <img src="docs/screenshots/help-screen.png" width="250" alt="Help Screen"/>
-  <img src="docs/screenshots/settings-screen.png" width="250" alt="Settings Screen"/>
-  <img src="docs/screenshots/update-screen.png" width="250" alt="Check for Updates Screen"/>
-</p>
+## Features
 
-| Help | Settings | Check for Updates |
-|:----:|:--------:|:-----------------:|
-| How each calculator works, with a worked example | Theme and language, applied on tap | Built-in update checker |
+**Standard calculator**, with the grading system of Universidad Americana (Colombia)
+- Six grades in three terms worth 30%, 30% and 40%, on a 0–5 scale
+- The result updates as you type
+- Tells you the minimum grade you need in the empty fields to pass
 
-## Requirements
+**Custom calculator**, for any other grading system
+- Your own fields, each with its name, percentage and grade
+- A bar shows how the percentages are split and how much is left to reach 100%
+- You choose the passing grade and can save the calculator on the phone
 
-- Android 8.0+ (API 26+)
-- JDK 11+
-- Android Studio (latest stable recommended)
+**The app**
+- Light, dark or system theme, with the colors of your wallpaper on Android 12 and later
+- Spanish and English
+- Checks for new versions and shows what changed
 
 ## Installation
 
-### From GitHub Releases
-1. Open [Releases](https://github.com/dony-aep/calnotas/releases)
-2. Download the latest `calnotas_v<version>_release.apk`
-3. Install on your Android device
+You need Android 8.0 or later. Download `calnotas_v<version>_release.apk` from [Releases](https://github.com/dony-aep/calnotas/releases/latest) and open it on your phone.
 
-### Build from Source
-```bash
-git clone https://github.com/dony-aep/calnotas.git
-cd calnotas
-./gradlew assembleRelease
-```
+## Tech stack
 
-Generated APK:
-`app/build/outputs/apk/release/app-release.apk`
-
-## Tech Stack
-
-- Kotlin 2.4.20
-- Jetpack Compose + Material 3 Expressive
-- Navigation Compose
-- DataStore Preferences
-- Retrofit + OkHttp
+- Kotlin 2.4.20, Jetpack Compose and Material 3 Expressive
+- Navigation Compose and DataStore Preferences
+- Retrofit and OkHttp
 - [Lucide](https://lucide.dev) icons
-- Gradle (KTS) + Android Gradle Plugin
+
+To build it you need JDK 21:
+
+```bash
+./gradlew assembleDebug
+```
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
-
-## Author
-
-**dony.**
-- GitHub: [@dony-aep](https://github.com/dony-aep)
+[MIT](LICENSE) · Made by [dony.](https://github.com/dony-aep)

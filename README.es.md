@@ -1,4 +1,4 @@
-# CalNotas - Android Nativo (Kotlin)
+# CalNotas
 
 [English](README.md) | **Español**
 
@@ -11,94 +11,54 @@
   <img src="https://img.shields.io/github/downloads/dony-aep/calnotas/total?style=flat-square&color=brightgreen" alt="Downloads"/>
 </p>
 
-CalNotas es una aplicación moderna de calculadora de notas para Android, migrada de Flutter a Kotlin nativo usando Jetpack Compose y Material 3 Expressive.
+CalNotas es una app de Android para estudiantes. Calcula la nota final de una materia y la nota mínima que te falta para aprobarla.
 
-## Funcionalidades
-
-### Calculadora de Notas por Defecto
-- Calculadora preconfigurada para el sistema de evaluación estándar
-- Cálculo distribuido en 3 cortes
-- Componentes formativo y cognitivo
-- Actualización en tiempo real mientras se escribe
-- Panel de predicción de nota: nota mínima necesaria para aprobar, además de sugerencias por campo y de nota de seguridad
-
-### Calculadora de Notas Personalizada
-- Agregar y eliminar campos de evaluación personalizados
-- Definir nombres, porcentajes y notas
-- Validación de que el total de porcentajes sea 100%
-- Nota mínima de aprobación configurable
-
-### UI y Experiencia
-- Sistema de diseño Material 3 Expressive
-- Modos de apariencia Claro, Oscuro y Predeterminado del sistema
-- Idioma de la aplicación dinámico (Español / Inglés)
-- Barra de herramientas flotante y estilo visual actualizado
-
-### Extra
-- Verificador de actualizaciones integrado vía la API de GitHub Releases
-- Secciones de Ayuda, Acerca de y Licencias
-- Configuración y datos de calculadoras persistentes
+**[Descargar la última versión](https://github.com/dony-aep/calnotas/releases/latest)** · [Historial de cambios](CHANGELOG.es.md)
 
 ## Capturas de pantalla
 
-<p align="center">
-  <img src="docs/screenshots/home-screen.png" width="250" alt="Pantalla de inicio"/>
-  <img src="docs/screenshots/default-calculator-screen.png" width="250" alt="Pantalla de calculadora por defecto"/>
-  <img src="docs/screenshots/custom-calculator-screen.png" width="250" alt="Pantalla de calculadora personalizada"/>
-</p>
+| Inicio | Calculadora estándar | Calculadora personalizada |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/home-screen.png" width="250" alt="Inicio"/> | <img src="docs/screenshots/default-calculator-screen.png" width="250" alt="Calculadora estándar"/> | <img src="docs/screenshots/custom-calculator-screen.png" width="250" alt="Calculadora personalizada"/> |
 
-| Inicio | Calculadora por Defecto | Calculadora Personalizada |
-|:------:|:------------------------:|:--------------------------:|
-| Menú principal y acceso rápido | Tu nota, lo que te falta y la escala de 0 a 5 | Tus propios campos y cómo se reparten los porcentajes |
+| Ayuda | Configuración | Buscar actualizaciones |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/help-screen.png" width="250" alt="Ayuda"/> | <img src="docs/screenshots/settings-screen.png" width="250" alt="Configuración"/> | <img src="docs/screenshots/update-screen.png" width="250" alt="Buscar actualizaciones"/> |
 
-<p align="center">
-  <img src="docs/screenshots/help-screen.png" width="250" alt="Pantalla de ayuda"/>
-  <img src="docs/screenshots/settings-screen.png" width="250" alt="Pantalla de configuración"/>
-  <img src="docs/screenshots/update-screen.png" width="250" alt="Pantalla de buscar actualizaciones"/>
-</p>
+## Funcionalidades
 
-| Ayuda | Configuración | Buscar Actualizaciones |
-|:-----:|:-------------:|:----------------------:|
-| Cómo funciona cada calculadora, con un ejemplo resuelto | Tema e idioma, aplicados al tocarlos | Verificador de actualizaciones integrado |
+**Calculadora estándar**, con el sistema de evaluación de la Universidad Americana (Colombia)
+- Seis notas en tres cortes que pesan 30 %, 30 % y 40 %, en una escala de 0 a 5
+- El resultado se actualiza mientras escribes
+- Te dice la nota mínima que necesitas en los campos vacíos para aprobar
 
-## Requisitos
+**Calculadora personalizada**, para cualquier otro sistema de evaluación
+- Tus propios campos, cada uno con su nombre, su porcentaje y su nota
+- Una barra muestra cómo se reparten los porcentajes y cuánto falta para llegar a 100 %
+- Eliges la nota mínima para aprobar y puedes guardar la calculadora en el teléfono
 
-- Android 8.0+ (API 26+)
-- JDK 11+
-- Android Studio (se recomienda la última versión estable)
+**La app**
+- Tema claro, oscuro o el del sistema, con los colores de tu fondo de pantalla en Android 12 o posterior
+- Español e inglés
+- Busca versiones nuevas y muestra qué cambió
 
 ## Instalación
 
-### Desde GitHub Releases
-1. Abre [Releases](https://github.com/dony-aep/calnotas/releases)
-2. Descarga la última versión `calnotas_v<version>_release.apk`
-3. Instálala en tu dispositivo Android
+Necesitas Android 8.0 o posterior. Descarga `calnotas_v<version>_release.apk` desde [Releases](https://github.com/dony-aep/calnotas/releases/latest) y ábrelo en tu teléfono.
 
-### Compilar desde el código fuente
-```bash
-git clone https://github.com/dony-aep/calnotas.git
-cd calnotas
-./gradlew assembleRelease
-```
+## Tecnologías
 
-APK generado:
-`app/build/outputs/apk/release/app-release.apk`
-
-## Stack tecnológico
-
-- Kotlin 2.4.20
-- Jetpack Compose + Material 3 Expressive
-- Navigation Compose
-- DataStore Preferences
-- Retrofit + OkHttp
+- Kotlin 2.4.20, Jetpack Compose y Material 3 Expressive
+- Navigation Compose y DataStore Preferences
+- Retrofit y OkHttp
 - Iconos de [Lucide](https://lucide.dev)
-- Gradle (KTS) + Android Gradle Plugin
+
+Para compilarla necesitas JDK 21:
+
+```bash
+./gradlew assembleDebug
+```
 
 ## Licencia
 
-Este proyecto está licenciado bajo la Licencia MIT. Consulta [LICENSE](LICENSE).
-
-## Autor
-
-**dony.**
-- GitHub: [@dony-aep](https://github.com/dony-aep)
+[MIT](LICENSE) · Hecha por [dony.](https://github.com/dony-aep)
