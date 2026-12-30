@@ -18,10 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
@@ -81,18 +77,23 @@ fun HelpScreen(
 ) {
     var tab by rememberSaveable { mutableStateOf(HelpTab.Standard) }
     val motion = MaterialTheme.motionScheme
+    val colors = MaterialTheme.colorScheme
 
     SecondaryScreenScaffold(
         title = stringResource(R.string.help_title),
         backgroundShape = MaterialShapes.Clover4Leaf.toShape(),
         toolbar = {
             FilledIconButton(onClick = onBack, colors = IconButtonDefaults.filledTonalIconButtonColors()) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(ImageVector.vectorResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back))
             }
             // Después de leer cómo funciona, la calculadora de la pestaña abierta queda a un toque.
-            Button(onClick = if (tab == HelpTab.Standard) onOpenDefault else onOpenCustom) {
+            Button(
+                onClick = if (tab == HelpTab.Standard) onOpenDefault else onOpenCustom,
+                colors = if (tab == HelpTab.Standard) ButtonDefaults.buttonColors()
+                else ButtonDefaults.buttonColors(containerColor = colors.tertiary, contentColor = colors.onTertiary)
+            ) {
                 Icon(
-                    ImageVector.vectorResource(R.drawable.ic_calculate),
+                    ImageVector.vectorResource(R.drawable.ic_calculator),
                     contentDescription = null,
                     modifier = Modifier.size(ButtonDefaults.IconSize)
                 )
@@ -152,7 +153,7 @@ private fun HelpTabs(selected: HelpTab, onSelect: (HelpTab) -> Unit, modifier: M
                     .heightIn(min = 48.dp)
             ) {
                 if (checked) {
-                    Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(ImageVector.vectorResource(R.drawable.ic_check), contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.size(6.dp))
                 }
                 Text(stringResource(label), maxLines = 1)
@@ -183,7 +184,7 @@ private fun StandardHelp() {
         modifier = Modifier.padding(start = 28.dp, end = 28.dp, top = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Icon(Icons.Outlined.Info, contentDescription = null, tint = colors.outline, modifier = Modifier.size(18.dp))
+        Icon(ImageVector.vectorResource(R.drawable.ic_info), contentDescription = null, tint = colors.outline, modifier = Modifier.size(18.dp))
         Text(
             stringResource(R.string.help_predefined_percentages),
             style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp, letterSpacing = 0.sp),
@@ -387,7 +388,7 @@ private fun ExampleCard(modifier: Modifier = Modifier) {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Icon(Icons.Filled.Check, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(14.dp))
+                        Icon(ImageVector.vectorResource(R.drawable.ic_check), contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(14.dp))
                         Text(
                             stringResource(R.string.help_example_passes),
                             style = MaterialTheme.typography.labelLarge.copy(fontSize = 12.5.sp),

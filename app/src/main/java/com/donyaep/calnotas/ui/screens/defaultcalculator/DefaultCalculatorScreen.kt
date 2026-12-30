@@ -18,8 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -59,6 +57,7 @@ import androidx.compose.material3.toShape
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.donyaep.calnotas.R
+import com.donyaep.calnotas.ui.components.DialogTitle
 import com.donyaep.calnotas.ui.components.HintKind
 import com.donyaep.calnotas.ui.components.LayeredBackgroundShape
 import com.donyaep.calnotas.ui.components.NumberTile
@@ -89,7 +88,7 @@ fun DefaultCalculatorScreen(
         }
         AlertDialog(
             onDismissRequest = { viewModel.dismissError() },
-            title = { Text(stringResource(R.string.invalid_grade_title)) },
+            title = { DialogTitle(stringResource(R.string.invalid_grade_title)) },
             text = { Text(message) },
             confirmButton = {
                 TextButton(onClick = { viewModel.dismissError() }) { Text(stringResource(R.string.ok)) }
@@ -228,14 +227,14 @@ fun DefaultCalculatorScreen(
                 .padding(bottom = 24.dp)
         ) {
             FilledIconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(ImageVector.vectorResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back))
             }
             FilledIconButton(
                 onClick = { viewModel.clearAll() },
                 enabled = uiState.hasAnyInput,
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
-                Icon(ImageVector.vectorResource(R.drawable.ic_cleaning_services), contentDescription = stringResource(R.string.clear))
+                Icon(ImageVector.vectorResource(R.drawable.ic_eraser), contentDescription = stringResource(R.string.clear))
             }
         }
     }
@@ -368,9 +367,10 @@ private fun statusText(state: DefaultCalculatorUiState, complete: Boolean): Anno
 private fun GradeScale(value: Double?, markerColor: Color, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val measurer = rememberTextMeasurer()
-    val small = TextStyle(fontSize = 12.sp, color = colors.outline)
-    val passStyle = TextStyle(fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.primary)
-    val markerStyle = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Bold, color = markerColor, fontFeatureSettings = "tnum")
+    val font = MaterialTheme.typography.labelLarge.fontFamily
+    val small = TextStyle(fontFamily = font, fontSize = 12.sp, color = colors.outline)
+    val passStyle = TextStyle(fontFamily = font, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = colors.primary)
+    val markerStyle = TextStyle(fontFamily = font, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = markerColor, fontFeatureSettings = "tnum")
     val zone = lerp(colors.background, colors.primaryContainer, 0.6f)
     val passLabel = PassingGrade.formatOneDecimal()
     val markerLabel = value?.format()

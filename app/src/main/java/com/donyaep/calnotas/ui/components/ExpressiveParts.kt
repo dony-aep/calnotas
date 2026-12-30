@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,13 +23,17 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalFloatingToolbar
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
@@ -53,6 +58,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
@@ -68,7 +75,9 @@ import androidx.compose.ui.unit.sp
 import androidx.graphics.shapes.Morph
 import androidx.graphics.shapes.RoundedPolygon
 import kotlinx.coroutines.flow.drop
+import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.theme.isAppInDarkTheme
+import java.text.DecimalFormatSymbols
 import kotlin.math.PI
 import kotlin.math.sin
 
@@ -168,6 +177,19 @@ fun rememberSyncedTextFieldState(value: String, onValueChange: (String) -> Unit,
     return state
 }
 
+/** Los campos guardan siempre punto; en pantalla se ve el separador del idioma, como en los resultados. */
+val LocalizedDecimal = OutputTransformation {
+    val separator = DecimalFormatSymbols.getInstance().decimalSeparator
+    val point = asCharSequence().indexOf('.')
+    if (point >= 0 && separator != '.') replace(point, point + 1, separator.toString())
+}
+
+/** Título de un diálogo: el mismo tamaño en todos, para que se distinga del texto sin dominarlo. */
+@Composable
+fun DialogTitle(text: String, modifier: Modifier = Modifier) {
+    Text(text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = modifier)
+}
+
 /** Título de pantalla en una línea, sin barra superior: volver vive en la barra flotante de abajo. */
 @Composable
 fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
@@ -190,6 +212,43 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.SemiBold,
         modifier = modifier
     )
+}
+
+/**
+ * Fila [index] de un grupo de [count]. El icono va solo, sin una forma de color detrás.
+ * [supporting] es para un dato que el título no dice, no para describirlo.
+ */
+@Composable
+fun GroupedRow(
+    onClick: () -> Unit,
+    index: Int,
+    count: Int,
+    icon: ImageVector,
+    title: String,
+    modifier: Modifier = Modifier,
+    supporting: String? = null,
+    trailing: @Composable () -> Unit = { GroupedRowIcon(ImageVector.vectorResource(R.drawable.ic_chevron_right)) }
+) {
+    val colors = MaterialTheme.colorScheme
+    SegmentedListItem(
+        onClick = onClick,
+        shapes = ListItemDefaults.segmentedShapes(index = index, count = count),
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        colors = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainerLow),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 18.dp),
+        leadingContent = { Icon(icon, contentDescription = null) },
+        supportingContent = supporting?.let { { Text(it) } },
+        trailingContent = trailing
+    ) {
+        Text(title)
+    }
+}
+
+/** Icono a la derecha de una [GroupedRow]: qué pasa al tocarla. */
+@Composable
+fun GroupedRowIcon(icon: ImageVector) {
+    Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.outline, modifier = Modifier.size(20.dp))
 }
 
 /**
@@ -331,6 +390,7 @@ fun NumberTile(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         BasicTextField(
             state = rememberSyncedTextFieldState(value, onValueChange, resyncKey),
+            outputTransformation = LocalizedDecimal,
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             textStyle = MaterialTheme.typography.headlineMedium.copy(

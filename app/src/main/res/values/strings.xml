@@ -32,7 +32,7 @@
     <string name="failing_message">No alcanzaste la nota mínima de aprobación.</string>
     <string name="prediction_needed_format">Necesitas al menos %1$s en cada una de las %2$d notas restantes para aprobar.</string>
     <string name="prediction_guaranteed">¡Ya aseguraste la aprobación! Cualquier nota en las restantes te mantiene aprobado.</string>
-    <string name="prediction_impossible">Aunque saques 5.0 en las notas restantes, no alcanzas el 3.0 para aprobar.</string>
+    <string name="prediction_impossible">Aunque saques 5,0 en las notas restantes, no alcanzas el 3,0 para aprobar.</string>
     <string name="prediction_field_hint_format">Sugerido: ≥ %1$s</string>
     <string name="prediction_secure_hint_format">Con ≥ %1$s aseguras aprobar.</string>
 
@@ -51,19 +51,14 @@
     <string name="invalid_grade_short">Nota inválida: usa valores entre 0 y 5.</string>
 
     <string name="settings_title">Configuración</string>
-    <string name="settings_screen_subtitle">Elige cómo se ve CalNotas y en qué idioma.</string>
     <string name="theme">Tema</string>
     <string name="app_language">Idioma</string>
     <string name="system_short">Sistema</string>
-    <string name="settings_language_hint">«%1$s» usa el idioma de tu teléfono.</string>
     <string name="light">Claro</string>
     <string name="dark">Oscuro</string>
     <string name="spanish">Español</string>
     <string name="english">English</string>
     <string name="support">Soporte</string>
-    <string name="view_help_info">Ver información de ayuda</string>
-    <string name="check_updates_desc">Descarga la última versión</string>
-    <string name="about_summary_format">CalNotas · versión %1$s</string>
 
     <string name="help_title">Ayuda</string>
     <string name="help_formative_title">Nota formativa</string>
@@ -87,7 +82,7 @@
     <string name="help_open_default">Abrir la calculadora</string>
     <string name="help_open_custom">Abrir mi calculadora</string>
     <string name="help_standard_headline_format">Tu nota sale de %1$s</string>
-    <string name="help_standard_headline_highlight">3 cortes</string>
+    <string name="help_standard_headline_highlight">3\u00A0cortes</string>
     <string name="help_standard_intro">Escribe tus seis notas, por ejemplo %1$s o %2$s, y el resultado se calcula solo mientras escribes.</string>
     <string name="help_weights_title">Cuánto pesa cada nota</string>
     <string name="help_weights_note" formatted="false">Desde 2025, las cuatro primeras notas pesan 15 % cada una y las dos últimas, 20 %.</string>
@@ -108,6 +103,15 @@
     <string name="copyright_developer">Desarrollado por dony</string>
     <string name="copyright_year_format">© %1$d</string>
     <string name="version_format">Versión %1$s</string>
+    <string name="licenses">Licencias</string>
+    <string name="license_isc_mit">ISC y MIT</string>
+    <string name="license_ofl">SIL Open Font License 1.1</string>
+    <string name="license_apache">Apache 2.0</string>
+    <string name="license_google_sans_copyright">Copyright 2025 The Google Sans Project Authors (github.com/googlefonts/googlesans)</string>
+    <string name="license_jetpack_copyright">Compose, Material 3, Navigation, Lifecycle, DataStore, AppCompat y Browser, de The Android Open Source Project</string>
+    <string name="license_kotlin_copyright">Biblioteca estándar, corrutinas y serialización, de JetBrains</string>
+    <string name="license_square_copyright">De Square. OkHttp incluye la Public Suffix List, de Mozilla, con licencia MPL 2.0 (publicsuffix.org/list)</string>
+    <string name="license_google_copyright">Gson y Guava, de Google. JSpecify, de The JSpecify Authors</string>
 
     <string name="update_title">Buscar actualizaciones</string>
     <string name="checking_for_updates">Buscando actualizaciones…</string>

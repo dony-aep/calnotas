@@ -5,7 +5,7 @@
     <string name="home_greeting_morning">Good morning</string>
     <string name="home_greeting_afternoon">Good afternoon</string>
     <string name="home_greeting_evening">Good evening</string>
-    <string name="home_question_format">What are we working out %1$s?</string>
+    <string name="home_question_format">What are we solving %1$s?</string>
     <string name="home_question_highlight">today</string>
     <string name="home_default_action">Calculate\nmy grades</string>
     <string name="home_default_plan_format">%1$d cuts · %2$s</string>
@@ -51,19 +51,14 @@
     <string name="invalid_grade_short">Invalid grade: use values between 0 and 5.</string>
 
     <string name="settings_title">Settings</string>
-    <string name="settings_screen_subtitle">Choose how CalNotas looks and which language it uses.</string>
     <string name="theme">Theme</string>
     <string name="app_language">Language</string>
     <string name="system_short">System</string>
-    <string name="settings_language_hint">“%1$s” uses your phone\'s language.</string>
     <string name="light">Light</string>
     <string name="dark">Dark</string>
     <string name="spanish">Spanish</string>
     <string name="english">English</string>
     <string name="support">Support</string>
-    <string name="view_help_info">View help information</string>
-    <string name="check_updates_desc">Download the latest app version</string>
-    <string name="about_summary_format">CalNotas · version %1$s</string>
 
     <string name="help_title">Help</string>
     <string name="help_formative_title">Formative grade</string>
@@ -87,7 +82,7 @@
     <string name="help_open_default">Open the calculator</string>
     <string name="help_open_custom">Open my calculator</string>
     <string name="help_standard_headline_format">Your grade comes from %1$s</string>
-    <string name="help_standard_headline_highlight">3 cuts</string>
+    <string name="help_standard_headline_highlight">3\u00A0cuts</string>
     <string name="help_standard_intro">Enter your six grades, for example %1$s or %2$s, and the result updates as you type.</string>
     <string name="help_weights_title">How much each grade weighs</string>
     <string name="help_weights_note" formatted="false">Since 2025, the first four grades weigh 15% each and the last two, 20%.</string>
@@ -108,6 +103,15 @@
     <string name="copyright_developer">Developed by dony</string>
     <string name="copyright_year_format">© %1$d</string>
     <string name="version_format">Version %1$s</string>
+    <string name="licenses">Licenses</string>
+    <string name="license_isc_mit">ISC and MIT</string>
+    <string name="license_ofl">SIL Open Font License 1.1</string>
+    <string name="license_apache">Apache 2.0</string>
+    <string name="license_google_sans_copyright">Copyright 2025 The Google Sans Project Authors (github.com/googlefonts/googlesans)</string>
+    <string name="license_jetpack_copyright">Compose, Material 3, Navigation, Lifecycle, DataStore, AppCompat and Browser, by The Android Open Source Project</string>
+    <string name="license_kotlin_copyright">Standard library, coroutines and serialization, by JetBrains</string>
+    <string name="license_square_copyright">By Square. OkHttp includes the Public Suffix List, by Mozilla, under the MPL 2.0 license (publicsuffix.org/list)</string>
+    <string name="license_google_copyright">Gson and Guava, by Google. JSpecify, by The JSpecify Authors</string>
 
     <string name="update_title">Check for updates</string>
     <string name="checking_for_updates">Checking for updates…</string>

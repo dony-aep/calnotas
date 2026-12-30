@@ -20,10 +20,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
@@ -88,11 +84,11 @@ fun UpdateScreen(
                 onClick = onBack,
                 colors = if (backIsMain) IconButtonDefaults.filledIconButtonColors() else IconButtonDefaults.filledTonalIconButtonColors()
             ) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(ImageVector.vectorResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back))
             }
             if (status == UpdateStatus.UpToDate || status == UpdateStatus.Available) {
                 FilledIconButton(onClick = viewModel::retry, colors = IconButtonDefaults.filledTonalIconButtonColors()) {
-                    Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.check_again))
+                    Icon(ImageVector.vectorResource(R.drawable.ic_refresh_cw), contentDescription = stringResource(R.string.check_again))
                 }
             }
         }
@@ -150,7 +146,7 @@ private fun UpToDateContent(currentVersion: String, latestVersion: String) {
     StatusHero(
         shape = MaterialShapes.VerySunny.toShape(),
         face = colors.primary,
-        icon = { Icon(Icons.Filled.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(76.dp)) },
+        icon = { Icon(ImageVector.vectorResource(R.drawable.ic_check), contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(76.dp)) },
         size = 220.dp,
         modifier = Modifier.padding(top = 60.dp)
     )
@@ -201,7 +197,7 @@ private fun AvailableContent(currentVersion: String, release: GitHubReleaseDto) 
         ) {
             Column(modifier = Modifier.padding(20.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(ImageVector.vectorResource(R.drawable.ic_auto_awesome), contentDescription = null, tint = colors.tertiary, modifier = Modifier.size(20.dp))
+                    Icon(ImageVector.vectorResource(R.drawable.ic_sparkles), contentDescription = null, tint = colors.tertiary, modifier = Modifier.size(20.dp))
                     Text(stringResource(R.string.release_notes), style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp), fontWeight = FontWeight.SemiBold)
                 }
                 Column(modifier = Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -244,7 +240,7 @@ private fun AvailableContent(currentVersion: String, release: GitHubReleaseDto) 
 @Composable
 private fun FailedContent(errorKey: String?, onRetry: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    val icon = if (errorKey == "connection_error") R.drawable.ic_wifi_off else R.drawable.ic_error_outline
+    val icon = if (errorKey == "connection_error") R.drawable.ic_wifi_off else R.drawable.ic_circle_exclamation_point
 
     StatusHero(
         shape = MaterialShapes.Puffy.toShape(),
@@ -264,7 +260,7 @@ private fun FailedContent(errorKey: String?, onRetry: () -> Unit) {
             .heightIn(min = ButtonDefaults.MediumContainerHeight),
         contentPadding = ButtonDefaults.contentPaddingFor(ButtonDefaults.MediumContainerHeight)
     ) {
-        Icon(Icons.Filled.Refresh, contentDescription = null, modifier = Modifier.size(ButtonDefaults.iconSizeFor(ButtonDefaults.MediumContainerHeight)))
+        Icon(ImageVector.vectorResource(R.drawable.ic_refresh_cw), contentDescription = null, modifier = Modifier.size(ButtonDefaults.iconSizeFor(ButtonDefaults.MediumContainerHeight)))
         Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(ButtonDefaults.MediumContainerHeight)))
         Text(stringResource(R.string.retry), style = ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight))
     }

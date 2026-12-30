@@ -36,7 +36,7 @@ CalNotas is a modern grade calculator app for Android, migrated from Flutter to 
 
 ### Extra
 - Built-in update checker via GitHub Releases API
-- Help and About sections
+- Help, About and Licenses sections
 - Persistent settings and calculator data
 
 ## Screenshots
@@ -91,6 +91,7 @@ Generated APK:
 - Navigation Compose
 - DataStore Preferences
 - Retrofit + OkHttp
+- [Lucide](https://lucide.dev) icons
 - Gradle (KTS) + Android Gradle Plugin
 
 ## License
