@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-30
+
 ### Added
 - About has a Licenses screen with the libraries, the font and the icons the app uses, and the full text of each license.
 - On Android 12 and later, the bars of the logo move once when the app opens.
