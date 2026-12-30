@@ -74,6 +74,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.components.DashedBlock
+import com.donyaep.calnotas.ui.components.DecimalInput
 import com.donyaep.calnotas.ui.components.DialogTitle
 import com.donyaep.calnotas.ui.components.LayeredBackgroundShape
 import com.donyaep.calnotas.ui.components.LocalizedDecimal
@@ -387,6 +388,7 @@ private fun PassingGradeEditor(value: String, onValueChange: (String) -> Unit, m
         )
         BasicTextField(
             state = rememberSyncedTextFieldState(value, onValueChange),
+            inputTransformation = DecimalInput,
             outputTransformation = LocalizedDecimal,
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),

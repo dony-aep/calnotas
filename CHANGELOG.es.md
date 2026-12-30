@@ -23,6 +23,7 @@ y este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/spec/v2
 ### Corregido
 - Algunos textos, como el nombre de la app en Acerca de y los números de versión en Buscar actualizaciones, salían con la fuente del sistema en lugar de Google Sans.
 - Los números de la escala de 0 a 5 de la calculadora estándar también salían con la fuente del sistema.
+- Al escribir rápido en un campo de las calculadoras se podían perder letras o números.
 - En español, las notas que escribes se ven con coma decimal, como los resultados. Antes aparecían 4.2 y 1,05 en la misma pantalla.
 - En español, el subrayado ondulado de Ayuda se dibujaba bajo las palabras equivocadas del titular.
 - En inglés, la barra del inicio ya no tapa una esquina del botón de la calculadora personalizada en teléfonos de pantalla pequeña.
