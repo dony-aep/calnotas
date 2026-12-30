@@ -23,6 +23,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Fixed
 - Some text, such as the app name in About and the version numbers in Check for updates, was shown in the system font instead of Google Sans.
 - The numbers on the 0–5 scale of the standard calculator were also shown in the system font.
+- Typing fast in a calculator field could drop some letters or digits.
 - In Spanish, the grades you type now show a decimal comma, like the results. Before, 4.2 and 1,05 appeared on the same screen.
 - In Spanish, the wavy underline in Help was drawn under the wrong words of the headline.
 - In English, the toolbar on the home screen no longer covers a corner of the custom calculator button on phones with small screens.

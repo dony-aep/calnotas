@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.OutputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -157,8 +158,28 @@ fun connectedShape(index: Int, count: Int, outer: Dp = 24.dp, inner: Dp = 6.dp):
 }
 
 /**
+ * Textos que un campo ya mandó al ViewModel y que aún no han vuelto como valor. Al escribir rápido,
+ * el valor vuelve cuando el campo ya va una letra por delante: copiarlo borraría esa letra.
+ */
+internal class SentTexts {
+    private val pending = ArrayDeque<String>()
+
+    fun sent(text: String) {
+        pending.addLast(text)
+    }
+
+    /** True si [value] es algo que escribió el propio campo, y no un cambio hecho por el ViewModel. */
+    fun isEcho(value: String): Boolean {
+        val index = pending.indexOf(value)
+        // Los valores intermedios pueden no llegar nunca: el flujo de estado solo entrega el último.
+        if (index < 0) pending.clear() else repeat(index + 1) { pending.removeFirst() }
+        return index >= 0
+    }
+}
+
+/**
  * Estado de un campo de texto atado a un valor del ViewModel: lo que se escribe sube por
- * [onValueChange] y lo que el ViewModel corrige (normalizar, vaciar al limpiar) baja al campo.
+ * [onValueChange] y lo que el ViewModel cambia (vaciar al limpiar, cargar lo guardado) baja al campo.
  * [resyncKey] fuerza a copiar el valor otra vez: cuando el ViewModel rechaza lo escrito en un
  * campo que ya estaba vacío, el valor no cambia y el campo se quedaría con el texto rechazado.
  */
@@ -166,15 +187,31 @@ fun connectedShape(index: Int, count: Int, outer: Dp = 24.dp, inner: Dp = 6.dp):
 fun rememberSyncedTextFieldState(value: String, onValueChange: (String) -> Unit, resyncKey: Any? = null): TextFieldState {
     val state = rememberTextFieldState(value)
     val latestOnChange by rememberUpdatedState(onValueChange)
+    val sentTexts = remember { SentTexts() }
+    fun pull() {
+        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    }
     LaunchedEffect(state) {
         snapshotFlow { state.text.toString() }
             .drop(1)
-            .collect { latestOnChange(it) }
+            .collect {
+                sentTexts.sent(it)
+                latestOnChange(it)
+            }
     }
-    LaunchedEffect(value, resyncKey) {
-        if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value)
+    LaunchedEffect(value) {
+        if (!sentTexts.isEcho(value)) pull()
+    }
+    LaunchedEffect(resyncKey) {
+        if (resyncKey != null) pull()
     }
     return state
+}
+
+/** La coma se guarda como punto al escribirla, para que el ViewModel no tenga que corregir el campo. */
+val DecimalInput = InputTransformation {
+    val comma = asCharSequence().indexOf(',')
+    if (comma >= 0) replace(comma, comma + 1, ".")
 }
 
 /** Los campos guardan siempre punto; en pantalla se ve el separador del idioma, como en los resultados. */
@@ -390,6 +427,7 @@ fun NumberTile(
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         BasicTextField(
             state = rememberSyncedTextFieldState(value, onValueChange, resyncKey),
+            inputTransformation = DecimalInput,
             outputTransformation = LocalizedDecimal,
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
