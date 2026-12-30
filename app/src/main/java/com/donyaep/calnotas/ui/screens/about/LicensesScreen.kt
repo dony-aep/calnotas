@@ -33,7 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.components.GroupedRow
-import com.donyaep.calnotas.ui.components.SecondaryScreenScaffold
+import com.donyaep.calnotas.ui.components.ScreenScaffold
 
 /** [copyright] va aparte cuando el texto de la licencia es genérico y no lo incluye. */
 private class ThirdParty(
@@ -94,7 +94,7 @@ private val thirdParties = listOf(
 fun LicensesScreen(onBack: () -> Unit) {
     var opened by remember { mutableStateOf<ThirdParty?>(null) }
 
-    SecondaryScreenScaffold(
+    ScreenScaffold(
         title = stringResource(R.string.licenses),
         backgroundShape = MaterialShapes.Sunny.toShape(),
         toolbar = {

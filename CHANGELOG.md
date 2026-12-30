@@ -14,6 +14,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Changed
 - All the icons now come from Lucide, including the ones in the toolbars and calculators.
+- Every screen except the home screen opens with a large title that moves up and shrinks into the top bar as you scroll, and stays visible.
 - Settings is easier to scan: section titles use the theme color, icons have no background, and the descriptions that repeated the title are gone.
 - Language is a row in Settings that shows the current one and opens a dialog to change it. It still applies as soon as you tap it.
 - About shows the developer in a line at the bottom instead of a list row.

@@ -50,7 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.components.DashedBlock
-import com.donyaep.calnotas.ui.components.SecondaryScreenScaffold
+import com.donyaep.calnotas.ui.components.ScreenScaffold
 import com.donyaep.calnotas.ui.components.SectionLabel
 import com.donyaep.calnotas.ui.components.WavyHeadline
 import com.donyaep.calnotas.ui.components.connectedRowShape
@@ -79,7 +79,7 @@ fun HelpScreen(
     val motion = MaterialTheme.motionScheme
     val colors = MaterialTheme.colorScheme
 
-    SecondaryScreenScaffold(
+    ScreenScaffold(
         title = stringResource(R.string.help_title),
         backgroundShape = MaterialShapes.Clover4Leaf.toShape(),
         toolbar = {

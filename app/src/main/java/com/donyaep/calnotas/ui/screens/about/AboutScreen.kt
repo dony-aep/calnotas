@@ -38,7 +38,7 @@ import com.donyaep.calnotas.BuildConfig
 import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.components.GroupedRow
 import com.donyaep.calnotas.ui.components.GroupedRowIcon
-import com.donyaep.calnotas.ui.components.SecondaryScreenScaffold
+import com.donyaep.calnotas.ui.components.ScreenScaffold
 import com.donyaep.calnotas.ui.components.depthColor
 import java.time.Year
 
@@ -50,7 +50,7 @@ fun AboutScreen(onBack: () -> Unit, onNavigateToLicenses: () -> Unit) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
 
-    SecondaryScreenScaffold(
+    ScreenScaffold(
         title = stringResource(R.string.about_title),
         backgroundShape = MaterialShapes.Sunny.toShape(),
         toolbar = {
@@ -59,7 +59,7 @@ fun AboutScreen(onBack: () -> Unit, onNavigateToLicenses: () -> Unit) {
             }
         }
     ) {
-        AppBadge(Modifier.align(Alignment.CenterHorizontally).padding(top = 20.dp))
+        AppBadge(Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp))
 
         Column(
             modifier = Modifier
@@ -133,7 +133,7 @@ fun AboutScreen(onBack: () -> Unit, onNavigateToLicenses: () -> Unit) {
 private fun AppBadge(modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val shape = MaterialShapes.Cookie9Sided.toShape()
-    Box(modifier = modifier.size(176.dp)) {
+    Box(modifier = modifier.size(160.dp)) {
         Box(
             Modifier
                 .offset(7.dp, 9.dp)
@@ -150,7 +150,7 @@ private fun AppBadge(modifier: Modifier = Modifier) {
                 painter = painterResource(R.drawable.logo_calnotas_app_light),
                 contentDescription = null,
                 colorFilter = ColorFilter.tint(colors.onPrimary),
-                modifier = Modifier.size(160.dp)
+                modifier = Modifier.size(146.dp)
             )
         }
     }

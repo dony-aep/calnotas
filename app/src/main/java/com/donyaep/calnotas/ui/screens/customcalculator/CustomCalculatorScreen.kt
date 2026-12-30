@@ -12,23 +12,18 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -76,7 +71,7 @@ import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.components.DashedBlock
 import com.donyaep.calnotas.ui.components.DecimalInput
 import com.donyaep.calnotas.ui.components.DialogTitle
-import com.donyaep.calnotas.ui.components.LayeredBackgroundShape
+import com.donyaep.calnotas.ui.components.ScreenScaffold
 import com.donyaep.calnotas.ui.components.LocalizedDecimal
 import com.donyaep.calnotas.ui.components.NumberTile
 import com.donyaep.calnotas.ui.components.connectedRowShape
@@ -148,108 +143,10 @@ fun CustomCalculatorScreen(
         else -> SchemeMood.Progress
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background)
-    ) {
-        LayeredBackgroundShape(
-            MaterialShapes.Sunny.toShape(), 300.dp, 260.dp, 16.dp, 10.dp,
-            Modifier.align(Alignment.TopEnd).offset(120.dp, (-90).dp)
-        )
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(bottom = 112.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.custom_screen_title),
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, letterSpacing = (-0.2).sp),
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier
-                    .padding(horizontal = 24.dp)
-                    .height(56.dp)
-                    .padding(top = 16.dp)
-            )
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 30.dp, end = 24.dp, top = 22.dp),
-                horizontalArrangement = Arrangement.spacedBy(26.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                ResultSquare(
-                    mood = mood,
-                    total = uiState.totalFinalGrade,
-                    onAddField = viewModel::addField
-                )
-                PassingGradeEditor(
-                    value = uiState.minPassingGrade,
-                    onValueChange = viewModel::onMinPassingGradeChanged,
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(top = 18.dp)
-                )
-            }
-
-            if (uiState.fields.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.custom_empty_intro),
-                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 22.sp, letterSpacing = 0.sp),
-                    color = colors.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 22.dp)
-                )
-            }
-
-            Allocation(
-                fields = uiState.fields,
-                assigned = assigned,
-                passed = mood == SchemeMood.Passed,
-                failed = mood == SchemeMood.Failed,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 22.dp)
-            )
-
-            if (uiState.fields.isNotEmpty()) {
-                Column(
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 22.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    uiState.fields.forEachIndexed { index, field ->
-                        FieldSection(
-                            field = field,
-                            index = index,
-                            count = uiState.fields.size,
-                            resyncKey = uiState.flashMessage,
-                            onNameChange = { viewModel.onNameChanged(field.id, it) },
-                            onPercentageChange = { viewModel.onPercentageChanged(field.id, it) },
-                            onGradeChange = { viewModel.onGradeChanged(field.id, it) },
-                            onRemove = { viewModel.removeField(field.id) }
-                        )
-                    }
-                }
-            }
-        }
-
-        SnackbarHost(
-            hostState = snackbarHostState,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = 104.dp)
-        )
-
-        HorizontalFloatingToolbar(
-            expanded = true,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = 24.dp)
-        ) {
+    ScreenScaffold(
+        title = stringResource(R.string.custom_screen_title),
+        backgroundShape = MaterialShapes.Sunny.toShape(),
+        toolbar = {
             FilledIconButton(onClick = onBack, colors = IconButtonDefaults.filledTonalIconButtonColors()) {
                 Icon(ImageVector.vectorResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back))
             }
@@ -272,6 +169,65 @@ fun CustomCalculatorScreen(
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
                 Icon(ImageVector.vectorResource(R.drawable.ic_rotate_ccw), contentDescription = stringResource(R.string.reset))
+            }
+        },
+        snackbarHost = { SnackbarHost(snackbarHostState) }
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 30.dp, end = 24.dp, top = 22.dp),
+            horizontalArrangement = Arrangement.spacedBy(26.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            ResultSquare(
+                mood = mood,
+                total = uiState.totalFinalGrade,
+                onAddField = viewModel::addField
+            )
+            PassingGradeEditor(
+                value = uiState.minPassingGrade,
+                onValueChange = viewModel::onMinPassingGradeChanged,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(top = 18.dp)
+            )
+        }
+
+        if (uiState.fields.isEmpty()) {
+            Text(
+                text = stringResource(R.string.custom_empty_intro),
+                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 22.sp, letterSpacing = 0.sp),
+                color = colors.onSurfaceVariant,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 22.dp)
+            )
+        }
+
+        Allocation(
+            fields = uiState.fields,
+            assigned = assigned,
+            passed = mood == SchemeMood.Passed,
+            failed = mood == SchemeMood.Failed,
+            modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 22.dp)
+        )
+
+        if (uiState.fields.isNotEmpty()) {
+            Column(
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 22.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                uiState.fields.forEachIndexed { index, field ->
+                    FieldSection(
+                        field = field,
+                        index = index,
+                        count = uiState.fields.size,
+                        resyncKey = uiState.flashMessage,
+                        onNameChange = { viewModel.onNameChanged(field.id, it) },
+                        onPercentageChange = { viewModel.onPercentageChanged(field.id, it) },
+                        onGradeChange = { viewModel.onGradeChanged(field.id, it) },
+                        onRemove = { viewModel.removeField(field.id) }
+                    )
+                }
             }
         }
     }
