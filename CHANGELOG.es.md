@@ -9,6 +9,24 @@ y este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/spec/v2
 
 ## [Sin publicar]
 
+### Añadido
+- Acerca de tiene una pantalla de Licencias con las bibliotecas, la fuente y los iconos que usa la app, y el texto completo de cada licencia.
+
+### Cambiado
+- Todos los iconos son ahora de Lucide, incluidos los de las barras y las calculadoras.
+- Configuración se lee más rápido: los títulos de sección llevan el color del tema, los iconos van sin fondo y desaparecen las descripciones que repetían el título.
+- El idioma es una fila de Configuración que muestra el actual y abre un diálogo para cambiarlo. Se sigue aplicando al tocarlo.
+- Acerca de muestra al desarrollador en una línea al final, en lugar de una fila de la lista.
+- La calculadora personalizada usa su propio lila en el botón de agregar, igual que el botón que la abre desde Ayuda, y el icono de eliminar de cada campo va sin fondo.
+- Todos los diálogos comparten el mismo estilo de título, y la acción que reinicia la calculadora personalizada sale en rojo porque no se puede deshacer.
+
+### Corregido
+- Algunos textos, como el nombre de la app en Acerca de y los números de versión en Buscar actualizaciones, salían con la fuente del sistema en lugar de Google Sans.
+- Los números de la escala de 0 a 5 de la calculadora estándar también salían con la fuente del sistema.
+- En español, las notas que escribes se ven con coma decimal, como los resultados. Antes aparecían 4.2 y 1,05 en la misma pantalla.
+- En español, el subrayado ondulado de Ayuda se dibujaba bajo las palabras equivocadas del titular.
+- En inglés, la barra del inicio ya no tapa una esquina del botón de la calculadora personalizada en teléfonos de pantalla pequeña.
+
 ## [2.2.1] - 2026-12-22
 
 ### Cambiado

@@ -13,15 +13,12 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
@@ -39,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.donyaep.calnotas.BuildConfig
 import com.donyaep.calnotas.R
+import com.donyaep.calnotas.ui.components.GroupedRow
+import com.donyaep.calnotas.ui.components.GroupedRowIcon
 import com.donyaep.calnotas.ui.components.SecondaryScreenScaffold
 import com.donyaep.calnotas.ui.components.depthColor
 import java.time.Year
@@ -47,7 +46,7 @@ private const val WebsiteUrl = "https://donyaep.vercel.app/"
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun AboutScreen(onBack: () -> Unit) {
+fun AboutScreen(onBack: () -> Unit, onNavigateToLicenses: () -> Unit) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
 
@@ -56,7 +55,7 @@ fun AboutScreen(onBack: () -> Unit) {
         backgroundShape = MaterialShapes.Sunny.toShape(),
         toolbar = {
             FilledIconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(ImageVector.vectorResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back))
             }
         }
     ) {
@@ -97,54 +96,34 @@ fun AboutScreen(onBack: () -> Unit) {
 
         Column(
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 28.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+            verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
         ) {
-            val itemColors = ListItemDefaults.segmentedColors(containerColor = colors.surfaceContainerLow)
-            SegmentedListItem(
+            GroupedRow(
                 onClick = { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(WebsiteUrl))) },
-                shapes = ListItemDefaults.segmentedShapes(index = 0, count = 2),
-                modifier = Modifier.fillMaxWidth(),
-                colors = itemColors,
-                leadingContent = {
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .background(colors.primaryContainer, CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(ImageVector.vectorResource(R.drawable.ic_public), contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(22.dp))
-                    }
-                },
-                supportingContent = {
-                    Text(WebsiteUrl.removePrefix("https://").trimEnd('/'), color = colors.onSurfaceVariant)
-                },
-                trailingContent = {
-                    Icon(ImageVector.vectorResource(R.drawable.ic_open_in_new), contentDescription = null, tint = colors.outline, modifier = Modifier.size(20.dp))
-                }
-            ) {
-                Text(stringResource(R.string.visit_website))
-            }
-            SegmentedListItem(
-                shapes = ListItemDefaults.segmentedShapes(index = 1, count = 2),
-                modifier = Modifier.fillMaxWidth(),
-                colors = itemColors,
-                leadingContent = {
-                    Box(
-                        modifier = Modifier
-                            .size(44.dp)
-                            .background(colors.tertiaryContainer, MaterialShapes.Cookie4Sided.toShape()),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("d", style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp), fontWeight = FontWeight.Bold, color = colors.onTertiaryContainer)
-                    }
-                },
-                supportingContent = {
-                    Text(stringResource(R.string.copyright_year_format, Year.now().value), color = colors.onSurfaceVariant)
-                }
-            ) {
-                Text(stringResource(R.string.copyright_developer))
-            }
+                index = 0,
+                count = 2,
+                icon = ImageVector.vectorResource(R.drawable.ic_globe),
+                title = stringResource(R.string.visit_website),
+                supporting = WebsiteUrl.removePrefix("https://").trimEnd('/'),
+                trailing = { GroupedRowIcon(ImageVector.vectorResource(R.drawable.ic_external_link)) }
+            )
+            GroupedRow(
+                onClick = onNavigateToLicenses,
+                index = 1,
+                count = 2,
+                icon = ImageVector.vectorResource(R.drawable.ic_scale),
+                title = stringResource(R.string.licenses)
+            )
         }
+        Text(
+            stringResource(R.string.copyright_developer) + " · " + stringResource(R.string.copyright_year_format, Year.now().value),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 24.dp, end = 24.dp, top = 16.dp)
+        )
     }
 }
 
@@ -154,7 +133,7 @@ fun AboutScreen(onBack: () -> Unit) {
 private fun AppBadge(modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val shape = MaterialShapes.Cookie9Sided.toShape()
-    Box(modifier = modifier.size(220.dp)) {
+    Box(modifier = modifier.size(176.dp)) {
         Box(
             Modifier
                 .offset(7.dp, 9.dp)
@@ -171,7 +150,7 @@ private fun AppBadge(modifier: Modifier = Modifier) {
                 painter = painterResource(R.drawable.logo_calnotas_app_light),
                 contentDescription = null,
                 colorFilter = ColorFilter.tint(colors.onPrimary),
-                modifier = Modifier.size(200.dp)
+                modifier = Modifier.size(160.dp)
             )
         }
     }

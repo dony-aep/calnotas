@@ -9,6 +9,24 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+- About has a Licenses screen with the libraries, the font and the icons the app uses, and the full text of each license.
+
+### Changed
+- All the icons now come from Lucide, including the ones in the toolbars and calculators.
+- Settings is easier to scan: section titles use the theme color, icons have no background, and the descriptions that repeated the title are gone.
+- Language is a row in Settings that shows the current one and opens a dialog to change it. It still applies as soon as you tap it.
+- About shows the developer in a line at the bottom instead of a list row.
+- The custom calculator uses its own lilac for the add button, as does the button that opens it from Help, and the delete icon on each field has no background.
+- All dialogs share the same title style, and the action that resets the custom calculator is shown in red because it cannot be undone.
+
+### Fixed
+- Some text, such as the app name in About and the version numbers in Check for updates, was shown in the system font instead of Google Sans.
+- The numbers on the 0–5 scale of the standard calculator were also shown in the system font.
+- In Spanish, the grades you type now show a decimal comma, like the results. Before, 4.2 and 1,05 appeared on the same screen.
+- In Spanish, the wavy underline in Help was drawn under the wrong words of the headline.
+- In English, the toolbar on the home screen no longer covers a corner of the custom calculator button on phones with small screens.
+
 ## [2.2.1] - 2026-12-22
 
 ### Changed

@@ -9,6 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.donyaep.calnotas.ui.screens.about.AboutScreen
+import com.donyaep.calnotas.ui.screens.about.LicensesScreen
 import com.donyaep.calnotas.ui.screens.customcalculator.CustomCalculatorScreen
 import com.donyaep.calnotas.ui.screens.defaultcalculator.DefaultCalculatorScreen
 import com.donyaep.calnotas.ui.screens.help.HelpScreen
@@ -63,7 +64,13 @@ fun AppNavHost(navController: NavHostController = rememberNavController()) {
             )
         }
         composable(AppDestination.About.route) {
-            AboutScreen(onBack = { navController.popBackStack() })
+            AboutScreen(
+                onBack = { navController.popBackStack() },
+                onNavigateToLicenses = { navController.navigate(AppDestination.Licenses.route) }
+            )
+        }
+        composable(AppDestination.Licenses.route) {
+            LicensesScreen(onBack = { navController.popBackStack() })
         }
         composable(AppDestination.Update.route) {
             UpdateScreen(onBack = { navController.popBackStack() })

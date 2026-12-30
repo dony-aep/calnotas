@@ -7,5 +7,6 @@ sealed class AppDestination(val route: String) {
     object Settings : AppDestination("settings")
     object Help : AppDestination("help")
     object About : AppDestination("about")
+    object Licenses : AppDestination("licenses")
     object Update : AppDestination("update")
 }

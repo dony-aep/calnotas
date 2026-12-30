@@ -36,7 +36,7 @@ CalNotas es una aplicación moderna de calculadora de notas para Android, migrad
 
 ### Extra
 - Verificador de actualizaciones integrado vía la API de GitHub Releases
-- Secciones de Ayuda y Acerca de
+- Secciones de Ayuda, Acerca de y Licencias
 - Configuración y datos de calculadoras persistentes
 
 ## Capturas de pantalla
@@ -91,6 +91,7 @@ APK generado:
 - Navigation Compose
 - DataStore Preferences
 - Retrofit + OkHttp
+- Iconos de [Lucide](https://lucide.dev)
 - Gradle (KTS) + Android Gradle Plugin
 
 ## Licencia

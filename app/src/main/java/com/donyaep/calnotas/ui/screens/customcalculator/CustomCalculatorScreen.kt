@@ -24,17 +24,13 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -78,7 +74,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.components.DashedBlock
+import com.donyaep.calnotas.ui.components.DialogTitle
 import com.donyaep.calnotas.ui.components.LayeredBackgroundShape
+import com.donyaep.calnotas.ui.components.LocalizedDecimal
 import com.donyaep.calnotas.ui.components.NumberTile
 import com.donyaep.calnotas.ui.components.connectedRowShape
 import com.donyaep.calnotas.ui.components.connectedShape
@@ -115,13 +113,16 @@ fun CustomCalculatorScreen(
     if (showResetDialog) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
-            title = { Text(stringResource(R.string.reset_calculator_title)) },
+            title = { DialogTitle(stringResource(R.string.reset_calculator_title)) },
             text = { Text(stringResource(R.string.reset_calculator_message)) },
             confirmButton = {
-                TextButton(onClick = {
-                    showResetDialog = false
-                    viewModel.resetAll()
-                }) {
+                TextButton(
+                    onClick = {
+                        showResetDialog = false
+                        viewModel.resetAll()
+                    },
+                    colors = ButtonDefaults.textButtonColors(contentColor = colors.error)
+                ) {
                     Text(stringResource(R.string.reset))
                 }
             },
@@ -249,10 +250,13 @@ fun CustomCalculatorScreen(
                 .padding(bottom = 24.dp)
         ) {
             FilledIconButton(onClick = onBack, colors = IconButtonDefaults.filledTonalIconButtonColors()) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                Icon(ImageVector.vectorResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back))
             }
-            FilledIconButton(onClick = { viewModel.addField() }) {
-                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.add_field))
+            FilledIconButton(
+                onClick = { viewModel.addField() },
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = colors.tertiary, contentColor = colors.onTertiary)
+            ) {
+                Icon(ImageVector.vectorResource(R.drawable.ic_plus), contentDescription = stringResource(R.string.add_field))
             }
             FilledIconButton(
                 onClick = { viewModel.saveCalculator() },
@@ -266,7 +270,7 @@ fun CustomCalculatorScreen(
                 enabled = uiState.fields.isNotEmpty() || uiState.hasSavedData,
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
-                Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.reset))
+                Icon(ImageVector.vectorResource(R.drawable.ic_rotate_ccw), contentDescription = stringResource(R.string.reset))
             }
         }
     }
@@ -303,7 +307,7 @@ private fun ResultSquare(mood: SchemeMood, total: Double, onAddField: () -> Unit
                     }
             )
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(Icons.Filled.Add, contentDescription = null, tint = colors.tertiary, modifier = Modifier.size(32.dp))
+                Icon(ImageVector.vectorResource(R.drawable.ic_plus), contentDescription = null, tint = colors.tertiary, modifier = Modifier.size(32.dp))
                 Text(
                     stringResource(R.string.custom_add_first),
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 15.sp),
@@ -383,6 +387,7 @@ private fun PassingGradeEditor(value: String, onValueChange: (String) -> Unit, m
         )
         BasicTextField(
             state = rememberSyncedTextFieldState(value, onValueChange),
+            outputTransformation = LocalizedDecimal,
             lineLimits = TextFieldLineLimits.SingleLine,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             textStyle = MaterialTheme.typography.headlineMedium.copy(
@@ -404,7 +409,7 @@ private fun PassingGradeEditor(value: String, onValueChange: (String) -> Unit, m
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Box(Modifier.weight(1f)) { field() }
-                    Icon(Icons.Filled.Edit, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Icon(ImageVector.vectorResource(R.drawable.ic_pencil), contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
             }
         )
@@ -569,8 +574,12 @@ private fun FieldSection(
                         }
                     }
                 )
-                FilledTonalIconButton(onClick = onRemove) {
-                    Icon(ImageVector.vectorResource(R.drawable.ic_delete_outline), contentDescription = stringResource(R.string.remove_field))
+                IconButton(onClick = onRemove) {
+                    Icon(
+                        ImageVector.vectorResource(R.drawable.ic_trash),
+                        contentDescription = stringResource(R.string.remove_field),
+                        tint = colors.onSurfaceVariant
+                    )
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

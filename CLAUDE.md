@@ -23,6 +23,9 @@ Project instructions for Claude Code when working on **CalNotas**.
 - Use `MaterialExpressiveTheme` with `expressiveLightColorScheme()` for light and `darkColorScheme()` for dark (or the dynamic schemes on Android 12+), never plain `MaterialTheme`. `expressiveDarkColorScheme()` does not exist.
 - Prefer existing M3 Expressive component families (`FloatingToolbar`, `ButtonGroup`, `LoadingIndicator`, `SegmentedListItem`, etc.) over custom-built equivalents.
 - Add an `@OptIn` only when the compiler asks for it, and remove it when the API graduates.
+- Icons: except for the launcher icon, use Lucide only, converted to a vector drawable in `res/drawable/ic_<lucide_name>.xml` (2 px stroke, no fill, source version in the first line) and loaded with `ImageVector.vectorResource(R.drawable.ic_<name>)`. Do not add `material-icons-core` or `material-icons-extended`.
+- List rows use `GroupedRow` (`ui/components/ExpressiveParts.kt`): the icon has no colored shape behind it, and supporting text is only for information the title does not give.
+- When you add a dependency, a font or an icon set, add it to the list in `ui/screens/about/LicensesScreen.kt`.
 - Do not introduce a second design language (e.g. plain Material 2/3 non-expressive widgets) without an explicit reason from the user.
 
 ## CHANGELOG.md workflow (mandatory)

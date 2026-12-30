@@ -20,9 +20,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -217,10 +214,10 @@ fun HomeScreen(
                 .padding(bottom = 24.dp),
             colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors()
         ) {
-            ToolbarAction(ImageVector.vectorResource(R.drawable.ic_help_outline), stringResource(R.string.help), onNavigateToHelp)
-            ToolbarAction(Icons.Filled.Settings, stringResource(R.string.settings), onNavigateToSettings)
-            ToolbarAction(Icons.Filled.Info, stringResource(R.string.about), onNavigateToAbout)
-            ToolbarAction(ImageVector.vectorResource(R.drawable.ic_update), stringResource(R.string.check_updates), onNavigateToUpdate)
+            ToolbarAction(ImageVector.vectorResource(R.drawable.ic_circle_question_mark), stringResource(R.string.help), onNavigateToHelp)
+            ToolbarAction(ImageVector.vectorResource(R.drawable.ic_settings), stringResource(R.string.settings), onNavigateToSettings)
+            ToolbarAction(ImageVector.vectorResource(R.drawable.ic_info), stringResource(R.string.about), onNavigateToAbout)
+            ToolbarAction(ImageVector.vectorResource(R.drawable.ic_circle_arrow_up), stringResource(R.string.check_updates), onNavigateToUpdate)
         }
     }
 }
