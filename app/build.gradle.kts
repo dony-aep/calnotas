@@ -30,22 +30,25 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Quien clona el repo no tiene la clave: sin ella la release sale sin firmar y la de depuración funciona.
     signingConfigs {
-        create("release") {
-            val storeFilePath = keystoreProperties.getProperty("storeFile")
-                ?: error("Missing 'storeFile' in keystore.properties")
-            storeFile = rootProject.file(storeFilePath)
-            storePassword = keystoreProperties.getProperty("storePassword")
-                ?: error("Missing 'storePassword' in keystore.properties")
-            keyAlias = keystoreProperties.getProperty("keyAlias")
-                ?: error("Missing 'keyAlias' in keystore.properties")
-            keyPassword = keystoreProperties.getProperty("keyPassword")
-                ?: error("Missing 'keyPassword' in keystore.properties")
+        if (keystorePropertiesFile.exists()) {
+            create("release") {
+                val storeFilePath = keystoreProperties.getProperty("storeFile")
+                    ?: error("Missing 'storeFile' in keystore.properties")
+                storeFile = rootProject.file(storeFilePath)
+                storePassword = keystoreProperties.getProperty("storePassword")
+                    ?: error("Missing 'storePassword' in keystore.properties")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                    ?: error("Missing 'keyAlias' in keystore.properties")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                    ?: error("Missing 'keyPassword' in keystore.properties")
+            }
         }
     }
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
