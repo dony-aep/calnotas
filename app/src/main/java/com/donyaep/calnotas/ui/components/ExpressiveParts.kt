@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -29,13 +28,16 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.toPath
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,6 +62,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -227,20 +230,6 @@ fun DialogTitle(text: String, modifier: Modifier = Modifier) {
     Text(text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, modifier = modifier)
 }
 
-/** Título de pantalla en una línea, sin barra superior: volver vive en la barra flotante de abajo. */
-@Composable
-fun ScreenTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, letterSpacing = (-0.2).sp),
-        fontWeight = FontWeight.SemiBold,
-        modifier = modifier
-            .padding(horizontal = 24.dp)
-            .height(56.dp)
-            .padding(top = 16.dp)
-    )
-}
-
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Text(
@@ -289,36 +278,65 @@ fun GroupedRowIcon(icon: ImageVector) {
 }
 
 /**
- * Estructura de las pantallas secundarias, la misma de las calculadoras: la forma de fondo arriba a
- * la derecha, el contenido desplazable bajo el título y la barra flotante abajo con [toolbar].
+ * Estructura común de las pantallas, salvo el inicio: la forma de fondo arriba a la derecha, el título
+ * grande que sube y se encoge al desplazar [content], y la barra flotante abajo con [toolbar].
+ * Volver vive en la barra flotante, así que la superior no lleva icono.
  */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SecondaryScreenScaffold(
+fun ScreenScaffold(
     title: String,
     backgroundShape: Shape,
     toolbar: @Composable RowScope.() -> Unit,
+    snackbarHost: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
+    val scrollState = rememberScrollState()
+    // Si el contenido cabe entero, arrastrar no debe encoger el título.
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+        canScroll = { scrollState.canScrollForward || scrollState.canScrollBackward }
+    )
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .nestedScroll(scrollBehavior.nestedScrollConnection)
     ) {
         LayeredBackgroundShape(
             backgroundShape, 300.dp, 260.dp, 16.dp, 10.dp,
             Modifier.align(Alignment.TopEnd).offset(120.dp, (-90).dp)
         )
 
-        Column(
+        Column(modifier = Modifier.fillMaxSize()) {
+            MediumFlexibleTopAppBar(
+                title = { Text(title, modifier = Modifier.padding(horizontal = 8.dp)) },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent,
+                    scrolledContainerColor = Color.Transparent
+                ),
+                // Sin iconos arriba, la fila superior de la barra desplegada es aire: se recorta.
+                collapsedHeight = 56.dp,
+                expandedHeight = 96.dp,
+                scrollBehavior = scrollBehavior
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .verticalScroll(scrollState)
+                    .navigationBarsPadding()
+                    .padding(bottom = 112.dp),
+                content = content
+            )
+        }
+
+        Box(
             modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
+                .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(bottom = 112.dp)
+                .padding(bottom = 104.dp)
         ) {
-            ScreenTitle(title)
-            content()
+            snackbarHost()
         }
 
         HorizontalFloatingToolbar(

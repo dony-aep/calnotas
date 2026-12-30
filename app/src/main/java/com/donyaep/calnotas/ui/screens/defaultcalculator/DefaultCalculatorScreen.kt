@@ -11,18 +11,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.HorizontalFloatingToolbar
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialShapes
@@ -59,7 +54,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.components.DialogTitle
 import com.donyaep.calnotas.ui.components.HintKind
-import com.donyaep.calnotas.ui.components.LayeredBackgroundShape
+import com.donyaep.calnotas.ui.components.ScreenScaffold
 import com.donyaep.calnotas.ui.components.NumberTile
 import com.donyaep.calnotas.ui.components.connectedShape
 import com.donyaep.calnotas.ui.components.depthColor
@@ -110,122 +105,10 @@ fun DefaultCalculatorScreen(
         else -> ResultMood.Progress
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background)
-    ) {
-        LayeredBackgroundShape(
-            MaterialShapes.Sunny.toShape(), 300.dp, 260.dp, 16.dp, 10.dp,
-            Modifier.align(Alignment.TopEnd).offset(120.dp, (-90).dp)
-        )
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(bottom = 112.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.default_calculator_title),
-                style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp, letterSpacing = (-0.2).sp),
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier
-                    .padding(horizontal = 24.dp)
-                    .height(56.dp)
-                    .padding(top = 16.dp)
-            )
-
-            ResultCookie(
-                mood = mood,
-                total = uiState.total,
-                filled = filled,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Text(
-                text = statusText(uiState, complete),
-                style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 22.sp, letterSpacing = 0.sp),
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 32.dp)
-                    .padding(top = 6.dp)
-            )
-
-            GradeScale(
-                value = uiState.total.takeIf { uiState.hasAnyInput },
-                markerColor = when (mood) {
-                    ResultMood.Passed -> colors.primary
-                    ResultMood.Failed -> colors.error
-                    else -> colors.onSurface
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 24.dp)
-                    .padding(top = 22.dp)
-                    .height(52.dp)
-            )
-
-            Column(
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 26.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                val required = uiState.requiredMinGrade.formatOneDecimal()
-                val safety = uiState.safetyGrade?.formatOneDecimal()
-                val suggestion = stringResource(R.string.prediction_field_hint_format, required)
-                val secure = safety?.let { stringResource(R.string.prediction_secure_hint_format, it) }
-
-                fun hintFor(index: Int): Pair<HintKind, String>? = when {
-                    secure != null && uiState.safetyGradeFieldIndex == index -> HintKind.Secure to secure
-                    grades[index - 1].isBlank() && uiState.predictionState == PredictionState.POSSIBLE ->
-                        HintKind.Suggestion to suggestion
-                    else -> null
-                }
-
-                StandardPlanWeights.toList().chunked(2).forEachIndexed { cut, (formativeWeight, cognitiveWeight) ->
-                    val formativeIndex = cut * 2 + 1
-                    val cognitiveIndex = cut * 2 + 2
-                    CutSection(
-                        title = stringResource(R.string.cut_title_format, cut + 1),
-                        weight = percentLabel(formativeWeight + cognitiveWeight),
-                        final = finals[cut].format(),
-                        hasGrades = grades[formativeIndex - 1].isNotBlank() || grades[cognitiveIndex - 1].isNotBlank(),
-                        index = cut,
-                        count = 3
-                    ) {
-                        NumberTile(
-                            label = stringResource(R.string.formative),
-                            value = grades[formativeIndex - 1],
-                            onValueChange = { viewModel.onGradeChanged(formativeIndex, it) },
-                            trailingLabel = percentLabel(formativeWeight),
-                            hint = hintFor(formativeIndex),
-                            resyncKey = uiState.error,
-                            modifier = Modifier.weight(1f)
-                        )
-                        NumberTile(
-                            label = stringResource(R.string.cognitive),
-                            value = grades[cognitiveIndex - 1],
-                            onValueChange = { viewModel.onGradeChanged(cognitiveIndex, it) },
-                            trailingLabel = percentLabel(cognitiveWeight),
-                            hint = hintFor(cognitiveIndex),
-                            resyncKey = uiState.error,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
-                }
-            }
-        }
-
-        HorizontalFloatingToolbar(
-            expanded = true,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .navigationBarsPadding()
-                .padding(bottom = 24.dp)
-        ) {
+    ScreenScaffold(
+        title = stringResource(R.string.default_calculator_title),
+        backgroundShape = MaterialShapes.Sunny.toShape(),
+        toolbar = {
             FilledIconButton(onClick = onBack) {
                 Icon(ImageVector.vectorResource(R.drawable.ic_arrow_left), contentDescription = stringResource(R.string.back))
             }
@@ -235,6 +118,86 @@ fun DefaultCalculatorScreen(
                 colors = IconButtonDefaults.filledTonalIconButtonColors()
             ) {
                 Icon(ImageVector.vectorResource(R.drawable.ic_eraser), contentDescription = stringResource(R.string.clear))
+            }
+        }
+    ) {
+        ResultCookie(
+            mood = mood,
+            total = uiState.total,
+            filled = filled,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Text(
+            text = statusText(uiState, complete),
+            style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 22.sp, letterSpacing = 0.sp),
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 32.dp)
+                .padding(top = 6.dp)
+        )
+
+        GradeScale(
+            value = uiState.total.takeIf { uiState.hasAnyInput },
+            markerColor = when (mood) {
+                ResultMood.Passed -> colors.primary
+                ResultMood.Failed -> colors.error
+                else -> colors.onSurface
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .padding(top = 22.dp)
+                .height(52.dp)
+        )
+
+        Column(
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 26.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            val required = uiState.requiredMinGrade.formatOneDecimal()
+            val safety = uiState.safetyGrade?.formatOneDecimal()
+            val suggestion = stringResource(R.string.prediction_field_hint_format, required)
+            val secure = safety?.let { stringResource(R.string.prediction_secure_hint_format, it) }
+
+            fun hintFor(index: Int): Pair<HintKind, String>? = when {
+                secure != null && uiState.safetyGradeFieldIndex == index -> HintKind.Secure to secure
+                grades[index - 1].isBlank() && uiState.predictionState == PredictionState.POSSIBLE ->
+                    HintKind.Suggestion to suggestion
+                else -> null
+            }
+
+            StandardPlanWeights.toList().chunked(2).forEachIndexed { cut, (formativeWeight, cognitiveWeight) ->
+                val formativeIndex = cut * 2 + 1
+                val cognitiveIndex = cut * 2 + 2
+                CutSection(
+                    title = stringResource(R.string.cut_title_format, cut + 1),
+                    weight = percentLabel(formativeWeight + cognitiveWeight),
+                    final = finals[cut].format(),
+                    hasGrades = grades[formativeIndex - 1].isNotBlank() || grades[cognitiveIndex - 1].isNotBlank(),
+                    index = cut,
+                    count = 3
+                ) {
+                    NumberTile(
+                        label = stringResource(R.string.formative),
+                        value = grades[formativeIndex - 1],
+                        onValueChange = { viewModel.onGradeChanged(formativeIndex, it) },
+                        trailingLabel = percentLabel(formativeWeight),
+                        hint = hintFor(formativeIndex),
+                        resyncKey = uiState.error,
+                        modifier = Modifier.weight(1f)
+                    )
+                    NumberTile(
+                        label = stringResource(R.string.cognitive),
+                        value = grades[cognitiveIndex - 1],
+                        onValueChange = { viewModel.onGradeChanged(cognitiveIndex, it) },
+                        trailingLabel = percentLabel(cognitiveWeight),
+                        hint = hintFor(cognitiveIndex),
+                        resyncKey = uiState.error,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
             }
         }
     }

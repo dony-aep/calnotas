@@ -52,7 +52,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.donyaep.calnotas.R
 import com.donyaep.calnotas.data.remote.dto.GitHubReleaseDto
-import com.donyaep.calnotas.ui.components.SecondaryScreenScaffold
+import com.donyaep.calnotas.ui.components.ScreenScaffold
 import com.donyaep.calnotas.ui.components.connectedRowShape
 import com.donyaep.calnotas.ui.components.depthColor
 
@@ -74,7 +74,7 @@ fun UpdateScreen(
     }
     val motion = MaterialTheme.motionScheme
 
-    SecondaryScreenScaffold(
+    ScreenScaffold(
         title = stringResource(R.string.update_title),
         backgroundShape = MaterialShapes.SoftBurst.toShape(),
         toolbar = {

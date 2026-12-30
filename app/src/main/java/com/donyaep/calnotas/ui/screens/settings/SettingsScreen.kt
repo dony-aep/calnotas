@@ -66,7 +66,7 @@ import com.donyaep.calnotas.R
 import com.donyaep.calnotas.ui.components.DialogTitle
 import com.donyaep.calnotas.ui.components.GroupedRow
 import com.donyaep.calnotas.ui.components.GroupedRowIcon
-import com.donyaep.calnotas.ui.components.SecondaryScreenScaffold
+import com.donyaep.calnotas.ui.components.ScreenScaffold
 import com.donyaep.calnotas.ui.settings.AppSettingsViewModel
 import com.donyaep.calnotas.ui.settings.ThemeModePreference
 import com.donyaep.calnotas.ui.theme.isAppInDarkTheme
@@ -82,7 +82,7 @@ fun SettingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    SecondaryScreenScaffold(
+    ScreenScaffold(
         title = stringResource(R.string.settings_title),
         backgroundShape = MaterialShapes.Cookie12Sided.toShape(),
         toolbar = {

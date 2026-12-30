@@ -14,6 +14,7 @@ y este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/spec/v2
 
 ### Cambiado
 - Todos los iconos son ahora de Lucide, incluidos los de las barras y las calculadoras.
+- Todas las pantallas, salvo la de inicio, abren con un título grande que sube y se encoge en la barra superior al desplazarte, y queda siempre a la vista.
 - Configuración se lee más rápido: los títulos de sección llevan el color del tema, los iconos van sin fondo y desaparecen las descripciones que repetían el título.
 - El idioma es una fila de Configuración que muestra el actual y abre un diálogo para cambiarlo. Se sigue aplicando al tocarlo.
 - Acerca de muestra al desarrollador en una línea al final, en lugar de una fila de la lista.
