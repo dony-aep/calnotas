@@ -3,4 +3,6 @@
     <!-- Approximate M3 baseline dark surface tone, used only for the native Activity starting
          window (drawn by the OS before Compose renders) so it doesn't default to black. -->
     <color name="window_background">#1C1B1F</color>
+
+    <color name="splash_logo">#FFF0E5D8</color>
 </resources>
