@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- El corte recorre las barras del logo de izquierda a derecha y termina donde empezó. En cada fila
+     hay barras de 37 separadas 1, que se repiten cada 38, y el recorte solo deja ver el sitio del
+     logo: al desplazarlas 38 todo queda como al principio. Por eso el recorrido no puede ser otro.
+     Espera 260 ms antes de salir porque el sistema pone en marcha la animación antes de enseñar la
+     ventana. Android recomienda no pasar de un segundo en total. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <group>
+                <clip-path android:pathData="M37.5,41.5h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4z
+                    M37.5,52h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4z
+                    M37.5,62.5h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4z" />
+                <group android:name="bars">
+                    <path
+                        android:fillColor="@color/splash_logo"
+                        android:pathData="M-9.78,41.5h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4zM28.22,41.5h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4zM66.22,41.5h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4z
+                        M-17.88,52h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4zM20.12,52h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4zM58.12,52h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4z
+                        M-25.98,62.5h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4zM12.02,62.5h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4zM50.02,62.5h33a2,2 0 0 1 0,4h-33a2,2 0 0 1 0,-4z" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="bars">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="740"
+                android:interpolator="@interpolator/splash_travel"
+                android:propertyName="translateX"
+                android:startOffset="260"
+                android:valueFrom="0"
+                android:valueTo="38"
+                android:valueType="floatType" />
+        </aapt:attr>
+    </target>
+</animated-vector>

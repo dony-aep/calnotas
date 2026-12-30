@@ -11,6 +11,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 - About has a Licenses screen with the libraries, the font and the icons the app uses, and the full text of each license.
+- On Android 12 and later, the bars of the logo move once when the app opens.
 
 ### Changed
 - All the icons now come from Lucide, including the ones in the toolbars and calculators.

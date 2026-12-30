@@ -11,6 +11,7 @@ y este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/spec/v2
 
 ### Añadido
 - Acerca de tiene una pantalla de Licencias con las bibliotecas, la fuente y los iconos que usa la app, y el texto completo de cada licencia.
+- En Android 12 o posterior, las barras del logo se mueven una vez al abrir la app.
 
 ### Cambiado
 - Todos los iconos son ahora de Lucide, incluidos los de las barras y las calculadoras.
